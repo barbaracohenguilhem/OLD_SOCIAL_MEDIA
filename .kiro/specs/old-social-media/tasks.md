@@ -15,7 +15,7 @@ marked optional with `*`; core implementation sub-tasks are never optional.
 
 ## Tasks
 
-- [~] 1. Project skeleton and the keys checklist
+- [-] 1. Project skeleton and the keys checklist
   - Scaffold a Next.js app (TypeScript, App Router) that serves a placeholder home page.
   - Add Prisma and the Cloudinary and NextAuth dependencies (schema/config defined later).
   - Create a single `.env.local` template naming every required key, left blank.
