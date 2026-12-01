@@ -121,33 +121,95 @@ yourself; it does not come from a website.
 
 ## `AUTH_GOOGLE_ID` and `AUTH_GOOGLE_SECRET` — Google Cloud Console (needed at Task 3)
 
-These let people sign in with their Google account.
+These let people sign in with their Google account. It takes about ten minutes
+and it is free. Google has recently reorganised these screens under a section
+called **Google Auth Platform**, so the names below match what you see today
+(older guides may call the first screen the "OAuth consent screen" — it is the
+same thing).
+
+> **THE MOST IMPORTANT VALUE ON THIS PAGE.** In Step 4 you must paste this
+> **Authorized redirect URI** exactly, character for character, or sign-in will
+> fail with a `redirect_uri_mismatch` error:
+>
+> ```
+> http://localhost:3000/api/auth/callback/google
+> ```
+>
+> No trailing slash, `http` (not `https`) for local development, and the port
+> is `3000` (the default `npm run dev` port — if you ever run the app on a
+> different port, change the number here to match).
+
+### Step A — create a project
 
 1. Go to <https://console.cloud.google.com> and sign in with your Google
-   account.
-2. At the top, click the **project dropdown** → **New Project**. Name it
-   `Veo` and click **Create**. Wait a few seconds, then select it in the
-   dropdown.
-3. In the search bar at the top, type **OAuth consent screen** and open it.
-   - Choose **External**, click **Create**.
-   - Fill in an **App name** (e.g. `Veo`), your email for **User support
-     email**, and your email again under **Developer contact**. Click **Save
-     and Continue** through the remaining steps, then **Back to Dashboard**.
-   - Under **Test users**, click **Add Users** and add your own Google email
-     so you can sign in while it is in testing.
-4. In the search bar, type **Credentials** and open it.
-   - Click **+ Create Credentials** → **OAuth client ID**.
-   - **Application type:** **Web application**. Name it `Veo Web`.
-   - Under **Authorized redirect URIs**, click **Add URI** and paste exactly:
-     `http://localhost:3000/api/auth/callback/google`
-   - Click **Create**.
-5. A box pops up with **Client ID** and **Client secret**.
-   - Copy the **Client ID** into `.env.local` after `AUTH_GOOGLE_ID=`.
-   - Copy the **Client secret** into `.env.local` after `AUTH_GOOGLE_SECRET=`.
-6. Save and restart the app.
+   account. (If this is your first time, accept the terms of service.)
+2. At the very top, click the **project dropdown** (it sits just to the right
+   of the "Google Cloud" logo) → **New Project**.
+3. Name it `Veo`, leave **Location** as-is, and click **Create**. Wait a few
+   seconds for the notification bell to say it is done, then open the project
+   dropdown again and **select `Veo`** so everything below happens inside it.
 
-> When the app is deployed later (Task 12), come back here and add the live
-> redirect URL, e.g. `https://YOUR-APP.vercel.app/api/auth/callback/google`.
+### Step B — configure the consent screen (Google Auth Platform → Branding)
+
+1. In the search bar at the top, type **Google Auth Platform** and open it
+   (you can also reach it from the left menu under **APIs & Services**).
+2. If you see a **Get started** button, click it. Google now asks for a few
+   details across short steps:
+   - **App Information** — **App name** `Veo`, and pick your own email for
+     **User support email**. Click **Next**.
+   - **Audience** — choose **External** (this lets any Google account sign in
+     while testing). Click **Next**.
+   - **Contact Information** — enter your email again. Click **Next**.
+   - Agree to the policy, then **Create**.
+3. Open the **Audience** tab (left side of the Google Auth Platform page).
+   While your app is in **Testing**, only approved accounts can sign in, so
+   scroll to **Test users**, click **+ Add users**, type your own Google email,
+   and click **Save**. (Add anyone else you want to let in for the demo.)
+
+### Step C — create the OAuth client (this is where the keys come from)
+
+1. Still in **Google Auth Platform**, open the **Clients** tab on the left,
+   then click **+ Create client** (older UI: **APIs & Services →
+   Credentials → + Create Credentials → OAuth client ID**).
+2. **Application type:** choose **Web application**.
+3. **Name:** `Veo Web` (this name is just for you; it is not shown to users).
+4. Scroll to **Authorized redirect URIs**, click **+ Add URI**, and paste the
+   redirect URL from the box at the top of this section, exactly:
+
+   ```
+   http://localhost:3000/api/auth/callback/google
+   ```
+
+   (You can leave **Authorized JavaScript origins** empty.)
+5. Click **Create**.
+
+### Step D — copy the two keys into `.env.local`
+
+1. A panel titled **OAuth client created** pops up showing **Client ID** and
+   **Client secret** (if it closes, reopen the client from the **Clients** tab
+   to see them again — or click the download icon).
+2. Copy the **Client ID** into `.env.local` after `AUTH_GOOGLE_ID=`.
+3. Copy the **Client secret** into `.env.local` after `AUTH_GOOGLE_SECRET=`.
+   Example (your values will be longer and different):
+
+   ```
+   AUTH_GOOGLE_ID=1234567890-abcdefg.apps.googleusercontent.com
+   AUTH_GOOGLE_SECRET=GOCSPX-xxxxxxxxxxxxxxxxxxxx
+   ```
+
+4. **Save** `.env.local` and **restart** the app (`npm run dev`) so it reads
+   the new values. Now the "Sign in with Google" button will work.
+
+> **Common first-time errors and the fix:**
+> - `redirect_uri_mismatch` → the URI in Step C.4 does not match exactly. Go
+>   back to the client and compare it character-for-character with the box at
+>   the top of this section.
+> - `Access blocked: Veo has not completed verification` / "app is being
+>   tested" → the signing-in email is not in **Test users** (Step B.3). Add it.
+>
+> When the app is deployed later (Task 12), come back to the same **Clients →
+> Veo Web** screen and add a second redirect URI for the live site, e.g.
+> `https://YOUR-APP.vercel.app/api/auth/callback/google`.
 
 ---
 

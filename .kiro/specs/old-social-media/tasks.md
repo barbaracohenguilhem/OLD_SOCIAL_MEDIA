@@ -23,7 +23,7 @@ marked optional with `*`; core implementation sub-tasks are never optional.
   - Verify `npm run dev` serves a page and the app can read an env var.
   - _Requirements: 1.1, 2.1, 5.1, 8.1_
 
-- [ ] 2. Database and core data model
+- [x] 2. Database and core data model
   - [x] 2.1 Define the Prisma schema and connect to hosted Postgres
     - Define User, Post, Like, Comment, Follow, UserTaste models per the design ER diagram.
     - Store Post.embedding and UserTaste.vector as float arrays and UserTaste.tagWeights as JSON.
@@ -31,25 +31,25 @@ marked optional with `*`; core implementation sub-tasks are never optional.
     - Run the first migration against the hosted database and generate the Prisma client.
     - _Requirements: 2.1, 3.1, 4.1, 4.2, 4.3, 5.1_
 
-  - [-] 2.2 Add a seed script and verify persistence
+  - [x] 2.2 Add a seed script and verify persistence
     - Insert one user and one post, then read them back to confirm round-trip persistence.
     - _Requirements: 2.1, 3.1_
 
 - [ ] 3. Google sign-in (real OAuth)
-  - [-] 3.1 Configure Auth.js with Google and the Prisma adapter
+  - [x] 3.1 Configure Auth.js with Google and the Prisma adapter
     - Generate AUTH_SECRET; create `auth.ts` and `app/api/auth/[...nextauth]/route.ts`.
     - Add the Google provider and Prisma adapter; create the User on first sign-in, retrieve it after.
     - Include click-by-click Google Cloud Console steps and the exact redirect URL.
     - Expose a session helper for server components and route handlers.
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [~] 3.2 Wire sign-in/sign-out UI and a dev-only fallback
+  - [-] 3.2 Wire sign-in/sign-out UI and a dev-only fallback
     - Show signed-in name/avatar, persist across refresh, and support sign-out.
     - Add a development-only test-user sign-in path, hidden in normal use.
     - _Requirements: 1.2, 1.3, 1.4_
 
 - [ ] 4. Upload a photo with a retro filter (Cloudinary)
-  - [~] 4.1 Build the upload form and Cloudinary server route
+  - [-] 4.1 Build the upload form and Cloudinary server route
     - Build an upload form (client component): image, filter choice, caption, tags.
     - Include click-by-click Cloudinary account + three-keys setup steps.
     - Upload to Cloudinary with the selected transformation; persist a Post with the filtered URL, caption, and tags.
