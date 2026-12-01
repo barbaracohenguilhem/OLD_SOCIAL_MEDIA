@@ -1,0 +1,150 @@
+// Prisma schema for Veo ("Old Social Media").
+//
+// Data lives in a hosted Postgres database (Neon free tier). The connection
+// string comes from your Neon project and goes in .env.local as DATABASE_URL.
+// See KEYS.md -> "DATABASE_URL" for click-by-click setup.
+//
+// After editing this file, run:  npx prisma migrate dev --name init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js / NextAuth v5 adapter models
+// ---------------------------------------------------------------------------
+// These three models (Account, Session, VerificationToken) plus the relation
+// fields on User are what @auth/prisma-adapter expects. They are wired up in
+// Task 3.1. Do not rename their fields.
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  image         String?
+
+  // NextAuth adapter relations
+  accounts Account[]
+  sessions Session[]
+
+  // Domain relations
+  posts     Post[]
+  likes     Like[]
+  comments  Comment[]
+  following Follow[]  @relation("follower")
+  followers Follow[]  @relation("following")
+  taste     UserTaste?
+}
+
+model Account {
+  id                       String  @id @default(cuid())
+  userId                   String
+  type                     String
+  provider                 String
+  providerAccountId        String
+  refresh_token            String?
+  access_token             String?
+  expires_at               Int?
+  token_type               String?
+  scope                    String?
+  id_token                 String?
+  session_state            String?
+  refresh_token_expires_in Int?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------------------------------------------------------------------------
+// Domain models (per the design ER diagram)
+// ---------------------------------------------------------------------------
+
+model Post {
+  id        String   @id @default(cuid())
+  authorId  String
+  imageUrl  String
+  caption   String?
+  tags      String[]
+  embedding Float[]
+  createdAt DateTime @default(now())
+
+  author   User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  likes    Like[]
+  comments Comment[]
+
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+model Like {
+  id     String @id @default(cuid())
+  userId String
+  postId String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  // A user can like a given post at most once.
+  @@unique([userId, postId])
+  @@index([postId])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  userId    String
+  postId    String
+  body      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  post Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+
+  @@index([postId])
+}
+
+model Follow {
+  id          String @id @default(cuid())
+  followerId  String
+  followingId String
+
+  follower  User @relation("follower", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("following", fields: [followingId], references: [id], onDelete: Cascade)
+
+  // A follow edge is unique per (follower, following) pair.
+  @@unique([followerId, followingId])
+  @@index([followingId])
+}
+
+model UserTaste {
+  id               String @id @default(cuid())
+  userId           String @unique
+  vector           Float[]
+  tagWeights       Json   @default("{}")
+  interactionCount Int    @default(0)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

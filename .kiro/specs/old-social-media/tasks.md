@@ -15,7 +15,7 @@ marked optional with `*`; core implementation sub-tasks are never optional.
 
 ## Tasks
 
-- [-] 1. Project skeleton and the keys checklist
+- [x] 1. Project skeleton and the keys checklist
   - Scaffold a Next.js app (TypeScript, App Router) that serves a placeholder home page.
   - Add Prisma and the Cloudinary and NextAuth dependencies (schema/config defined later).
   - Create a single `.env.local` template naming every required key, left blank.
@@ -24,7 +24,7 @@ marked optional with `*`; core implementation sub-tasks are never optional.
   - _Requirements: 1.1, 2.1, 5.1, 8.1_
 
 - [ ] 2. Database and core data model
-  - [~] 2.1 Define the Prisma schema and connect to hosted Postgres
+  - [-] 2.1 Define the Prisma schema and connect to hosted Postgres
     - Define User, Post, Like, Comment, Follow, UserTaste models per the design ER diagram.
     - Store Post.embedding and UserTaste.vector as float arrays and UserTaste.tagWeights as JSON.
     - Include click-by-click steps to create a Neon Postgres database and get the connection string.
