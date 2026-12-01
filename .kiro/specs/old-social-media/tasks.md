@@ -24,19 +24,19 @@ marked optional with `*`; core implementation sub-tasks are never optional.
   - _Requirements: 1.1, 2.1, 5.1, 8.1_
 
 - [ ] 2. Database and core data model
-  - [-] 2.1 Define the Prisma schema and connect to hosted Postgres
+  - [x] 2.1 Define the Prisma schema and connect to hosted Postgres
     - Define User, Post, Like, Comment, Follow, UserTaste models per the design ER diagram.
     - Store Post.embedding and UserTaste.vector as float arrays and UserTaste.tagWeights as JSON.
     - Include click-by-click steps to create a Neon Postgres database and get the connection string.
     - Run the first migration against the hosted database and generate the Prisma client.
     - _Requirements: 2.1, 3.1, 4.1, 4.2, 4.3, 5.1_
 
-  - [~] 2.2 Add a seed script and verify persistence
+  - [-] 2.2 Add a seed script and verify persistence
     - Insert one user and one post, then read them back to confirm round-trip persistence.
     - _Requirements: 2.1, 3.1_
 
 - [ ] 3. Google sign-in (real OAuth)
-  - [~] 3.1 Configure Auth.js with Google and the Prisma adapter
+  - [-] 3.1 Configure Auth.js with Google and the Prisma adapter
     - Generate AUTH_SECRET; create `auth.ts` and `app/api/auth/[...nextauth]/route.ts`.
     - Add the Google provider and Prisma adapter; create the User on first sign-in, retrieve it after.
     - Include click-by-click Google Cloud Console steps and the exact redirect URL.
