@@ -1,0 +1,172 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1. Project skeleton and the keys checklist": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470719
+      },
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091477414
+      },
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979706
+      },
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094986002
+      }
+    ],
+    "2. Database and core data model": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470831
+      }
+    ],
+    "3. Google sign-in (real OAuth)": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470860
+      }
+    ],
+    "4. Upload a photo with a retro filter (Cloudinary)": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470900
+      }
+    ],
+    "5. The chronological home feed": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470923
+      },
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979886
+      }
+    ],
+    "6. Light social: likes, comments, follows": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470944
+      }
+    ],
+    "7. Fingerprints and the taste profile": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470966
+      }
+    ],
+    "8. The Discovery \"museum\"": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091470986
+      }
+    ],
+    "9. Profiles and the anti-ad story": [
+      {
+        "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
+        "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
+        "timestamp": 1796091471005
+      }
+    ],
+    "2.1 Define the Prisma schema and connect to hosted Postgres": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979771
+      }
+    ],
+    "3.1 Configure Auth.js with Google and the Prisma adapter": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979795
+      }
+    ],
+    "3.2 Wire sign-in/sign-out UI and a dev-only fallback": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979837
+      }
+    ],
+    "4.1 Build the upload form and Cloudinary server route": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979862
+      }
+    ],
+    "6.1 Implement likes, comments, and follows": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979907
+      }
+    ],
+    "7. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979928
+      }
+    ],
+    "8.1 Generate post embeddings on creation": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979953
+      }
+    ],
+    "8.2 Maintain the per-user taste profile": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094979980
+      }
+    ],
+    "9.1 Rank and render the Discovery grid": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094980004
+      }
+    ],
+    "9.2 Implement per-item explainability": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094980028
+      }
+    ],
+    "10. Profiles and the anti-ad story": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094980050
+      }
+    ],
+    "11. Checkpoint - Ensure all tests pass": [
+      {
+        "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
+        "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
+        "timestamp": 1796094980071
+      }
+    ]
+  }
+}
