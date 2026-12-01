@@ -35,7 +35,7 @@ marked optional with `*`; core implementation sub-tasks are never optional.
     - Insert one user and one post, then read them back to confirm round-trip persistence.
     - _Requirements: 2.1, 3.1_
 
-- [ ] 3. Google sign-in (real OAuth)
+- [x] 3. Google sign-in (real OAuth)
   - [x] 3.1 Configure Auth.js with Google and the Prisma adapter
     - Generate AUTH_SECRET; create `auth.ts` and `app/api/auth/[...nextauth]/route.ts`.
     - Add the Google provider and Prisma adapter; create the User on first sign-in, retrieve it after.
@@ -43,51 +43,51 @@ marked optional with `*`; core implementation sub-tasks are never optional.
     - Expose a session helper for server components and route handlers.
     - _Requirements: 1.1, 1.2, 1.3_
 
-  - [-] 3.2 Wire sign-in/sign-out UI and a dev-only fallback
+  - [x] 3.2 Wire sign-in/sign-out UI and a dev-only fallback
     - Show signed-in name/avatar, persist across refresh, and support sign-out.
     - Add a development-only test-user sign-in path, hidden in normal use.
     - _Requirements: 1.2, 1.3, 1.4_
 
-- [ ] 4. Upload a photo with a retro filter (Cloudinary)
-  - [-] 4.1 Build the upload form and Cloudinary server route
+- [x] 4. Upload a photo with a retro filter (Cloudinary)
+  - [x] 4.1 Build the upload form and Cloudinary server route
     - Build an upload form (client component): image, filter choice, caption, tags.
     - Include click-by-click Cloudinary account + three-keys setup steps.
     - Upload to Cloudinary with the selected transformation; persist a Post with the filtered URL, caption, and tags.
     - On failure, inform the user and create no partial Post row.
     - _Requirements: 2.1, 2.2, 2.3, 2.4_
 
-  - [~] 4.2 Write property test for no partial posts
+  - [x] 4.2 Write property test for no partial posts
     - **Property 4: No partial posts**
     - **Validates: Requirements 2.4**
 
-- [~] 5. The chronological home feed
+- [x] 5. The chronological home feed
   - Render posts newest-first with image, author, caption, and timestamp, in an ad-free layout.
   - Include no advertising or paid-placement constructs anywhere in the feed path.
   - _Requirements: 3.1, 3.2_
 
-- [ ] 6. Light social: likes, comments, follows
-  - [~] 6.1 Implement likes, comments, and follows
+- [x] 6. Light social: likes, comments, follows
+  - [x] 6.1 Implement likes, comments, and follows
     - Implement like/unlike with persisted counts.
     - Implement comment create and display with author.
     - Implement follow/unfollow with updated follower counts.
     - Add a "people you follow" feed filter restricting to the follow graph.
     - _Requirements: 3.3, 4.1, 4.2, 4.3_
 
-  - [~] 6.2 Write unit tests for social actions
+  - [x] 6.2 Write unit tests for social actions
     - Test like/unlike toggling, comment creation, and follow/unfollow count updates.
     - _Requirements: 4.1, 4.2, 4.3_
 
-- [~] 7. Checkpoint - Ensure all tests pass
+- [x] 7. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
 - [ ] 8. Fingerprints and the taste profile
-  - [~] 8.1 Generate post embeddings on creation
+  - [x] 8.1 Generate post embeddings on creation
     - On Post creation, generate and store a post embedding from caption + tags.
     - Include click-by-click embedding-API key setup steps.
     - Add a tag-only fallback when the embedding API is unavailable, so post creation still succeeds.
     - _Requirements: 5.1, 5.4_
 
-  - [~] 8.2 Maintain the per-user taste profile
+  - [-] 8.2 Maintain the per-user taste profile
     - Maintain a UserTaste row per user: running-average taste vector plus tag weights.
     - Update the taste vector and tag weights on like and on search, using only that user's interactions.
     - Fall back to tag-weight updates when the embedding API is unavailable.

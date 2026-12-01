@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import AuthButtons from "./AuthButtons";
 
 export const metadata: Metadata = {
   title: "Veo — Old Social Media",
@@ -13,7 +14,40 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {/*
+          Global header. The sign-in / sign-out UI (AuthButtons) lives here so it
+          is visible on every page, including the home page (Task 3.2). Because
+          AuthButtons reads the database-backed session on the server, the
+          signed-in state persists across refreshes.
+        */}
+        <header
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
+            padding: "0.9rem 1.5rem",
+            borderBottom: "1px solid #eee",
+            fontFamily: "system-ui, sans-serif",
+          }}
+        >
+          <a
+            href="/"
+            style={{
+              fontWeight: 800,
+              fontSize: "1.25rem",
+              color: "#2b2440",
+              textDecoration: "none",
+              letterSpacing: "-0.01em",
+            }}
+          >
+            Veo
+          </a>
+          <AuthButtons />
+        </header>
+        {children}
+      </body>
     </html>
   );
 }

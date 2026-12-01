@@ -1,5 +1,10 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "4.2 Write property test for no partial posts": {
+      "status": "passed",
+      "lastRunTimestamp": 1796101424270
+    }
+  },
   "executionHistory": {
     "1. Project skeleton and the keys checklist": [
       {
@@ -55,6 +60,11 @@
         "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
         "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
         "timestamp": 1796091470860
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101251616
       }
     ],
     "4. Upload a photo with a retro filter (Cloudinary)": [
@@ -62,6 +72,11 @@
         "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
         "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
         "timestamp": 1796091470900
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101444199
       }
     ],
     "5. The chronological home feed": [
@@ -79,6 +94,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096478916
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101256103
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101443363
       }
     ],
     "6. Light social: likes, comments, follows": [
@@ -86,6 +111,11 @@
         "executionId": "8f69a449-0efb-4074-8f10-8509944f61c7",
         "chatSessionId": "sess_819d24b8-32da-42f7-9aaa-f5e7bbedf1a8",
         "timestamp": 1796091470944
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101793183
       }
     ],
     "7. Fingerprints and the taste profile": [
@@ -168,6 +198,11 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796100941947
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101251567
       }
     ],
     "4.1 Build the upload form and Cloudinary server route": [
@@ -185,6 +220,11 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796100942980
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101250771
       }
     ],
     "6.1 Implement likes, comments, and follows": [
@@ -197,6 +237,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096478942
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101447578
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101684889
       }
     ],
     "7. Checkpoint - Ensure all tests pass": [
@@ -209,6 +259,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096478994
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101796458
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101847590
       }
     ],
     "8.1 Generate post embeddings on creation": [
@@ -221,6 +281,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479017
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101852263
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796102091744
       }
     ],
     "8.2 Maintain the per-user taste profile": [
@@ -233,6 +303,11 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479038
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796102094449
       }
     ],
     "9.1 Rank and render the Discovery grid": [
@@ -305,6 +380,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096478891
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101255118
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101444147
       }
     ],
     "6.2 Write unit tests for social actions": [
@@ -312,6 +397,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096478966
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101687878
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796101793119
       }
     ],
     "8.3 Write property test for taste from own interactions only": [

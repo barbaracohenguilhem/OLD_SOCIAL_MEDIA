@@ -26,6 +26,7 @@ A few rules that save pain:
 | `AUTH_SECRET`           | Generated on your computer         | Task 3    |
 | `AUTH_GOOGLE_ID`        | Google Cloud Console               | Task 3    |
 | `AUTH_GOOGLE_SECRET`    | Google Cloud Console               | Task 3    |
+| `AUTH_ENABLE_DEV_LOGIN` | You set it (dev-only shortcut)     | Task 3 (optional) |
 | `CLOUDINARY_CLOUD_NAME` | Cloudinary dashboard               | Task 4    |
 | `CLOUDINARY_API_KEY`    | Cloudinary dashboard               | Task 4    |
 | `CLOUDINARY_API_SECRET` | Cloudinary dashboard               | Task 4    |
@@ -213,40 +214,209 @@ same thing).
 
 ---
 
+## `AUTH_ENABLE_DEV_LOGIN` — the developer test-user shortcut (optional, dev only)
+
+Setting up Google sign-in (above) takes about ten minutes. If you just want to
+**see what the app looks like when you are signed in** — your name and avatar in
+the header, the **Sign out** button, pages that greet you by name — you can turn
+on a shortcut that signs you in as a fake **"Dev Test User"** with one click, no
+Google needed.
+
+This is a **development-only** convenience. It is designed so it can never be
+used on the live site: even if the flag were left on, the app ignores it when
+running in production, and the button is never rendered there.
+
+### How to turn it on
+
+1. Open `.env.local`.
+2. Set:
+
+   ```
+   AUTH_ENABLE_DEV_LOGIN=true
+   ```
+
+3. **Save** and restart the app (`npm run dev`).
+4. On the home page you will now see a dashed button labelled
+   **"Developer sign-in (test user)"** next to *Sign in with Google*. Click it
+   to sign in instantly. Click **Sign out** in the header to sign back out.
+
+To hide it again, set the value back to blank (`AUTH_ENABLE_DEV_LOGIN=`) and
+restart.
+
+> **One requirement:** this shortcut still needs a database, because the app
+> stores every sign-in session in the database (see `DATABASE_URL` above). If
+> `DATABASE_URL` is blank, clicking the button shows a yellow note asking you to
+> add it first. So the quickest "see the signed-in UI" path is: set
+> `DATABASE_URL` (Neon, ~5 min) **and** `AUTH_ENABLE_DEV_LOGIN=true` — then you
+> can sign in without ever touching Google.
+>
+> **Safety:** never set `AUTH_ENABLE_DEV_LOGIN=true` in your deployed/production
+> environment. The app already refuses to honour it there, but leaving it unset
+> in production keeps things unambiguous.
+
+---
+
 ## Cloudinary — image hosting + retro filters (needed at Task 4)
 
-Cloudinary stores uploaded photos and applies the retro filters. One free
-account gives you all three values at once.
+Cloudinary is a free service that **stores every photo people upload** and
+**applies the retro filter** (sepia, black & white, warm vintage, cool tone)
+for you. One free account gives you all three values at once, and the free tier
+is far more than a demo needs.
 
-1. Go to <https://cloudinary.com> and click **Sign up for free**. Sign up with
-   Google for speed.
-2. After sign-up you land on the **dashboard** (if not, click **Dashboard** /
-   the home icon in the left menu).
-3. The top of the dashboard shows a **Product Environment Credentials** (or
-   **Account Details**) box with three values:
-   - **Cloud name** → paste after `CLOUDINARY_CLOUD_NAME=`
-   - **API Key** → paste after `CLOUDINARY_API_KEY=`
-   - **API Secret** → click the eye/reveal icon, then copy it → paste after
-     `CLOUDINARY_API_SECRET=`
-4. Save and restart the app.
+You need **three** values, and they all live in the same box on the dashboard:
 
-Keep the API Secret private — treat it like a password.
+| Key in `.env.local`     | Label on the Cloudinary dashboard |
+| ----------------------- | --------------------------------- |
+| `CLOUDINARY_CLOUD_NAME` | **Cloud name**                    |
+| `CLOUDINARY_API_KEY`    | **API Key**                       |
+| `CLOUDINARY_API_SECRET` | **API Secret**                    |
+
+### Step A — create the free account
+
+1. Go to <https://cloudinary.com> and click **Sign up for free** (top right).
+2. The fastest path is **Continue with Google** — one click, no password to
+   remember. (Email + password works too.)
+3. Cloudinary may ask a couple of onboarding questions (your role, what you're
+   building). Any answers are fine — pick whatever is closest, or skip. If it
+   asks you to choose a **product**, choose **Programmable Media / DAM** (the
+   image-and-video one); that is the default.
+4. Confirm your email if it asks (check your inbox and click the link).
+
+### Step B — find the dashboard with your three keys
+
+1. Once signed in you land in the Cloudinary **Console**. In the left sidebar,
+   click the **gear / Settings** area, or look for **Dashboard** / the home
+   icon — newer accounts open on a **Getting started** page.
+2. Find the panel titled **Product Environment Credentials** (older accounts
+   call it **Account Details**). It sits near the top and shows exactly the
+   three values you need, usually formatted like:
+
+   ```
+   Cloud name:  dxxxxxxxx
+   API Key:     123456789012345
+   API Secret:  ••••••••••••••••••••••••  [ 👁 reveal ]
+   ```
+
+   If you can't find it: in the left menu go to **Settings** (the gear) →
+   **API Keys**, or open the account menu (top-right) → the credentials are
+   shown there too.
+
+### Step C — copy the three values into `.env.local`
+
+Open `.env.local` in this folder and paste each value to the right of its `=`,
+with **no quotes and no spaces**:
+
+1. **Cloud name** → copy it and paste after `CLOUDINARY_CLOUD_NAME=`
+2. **API Key** → copy it and paste after `CLOUDINARY_API_KEY=`
+3. **API Secret** → it is hidden by default. Click the **eye / reveal** icon
+   (or **Copy**) next to it, then paste after `CLOUDINARY_API_SECRET=`
+
+When done, those three lines should look like this (your values will differ):
+
+```
+CLOUDINARY_CLOUD_NAME=dxxxxxxxx
+CLOUDINARY_API_KEY=123456789012345
+CLOUDINARY_API_SECRET=abcDEFghiJKLmnoPQRstuVWXyz0
+```
+
+### Step D — save and restart
+
+1. **Save** `.env.local`.
+2. **Stop** the app (press `Ctrl + C` in the terminal running it) and start it
+   again with `npm run dev`, so it reads the new values.
+3. Open <http://localhost:3000/upload>, pick a photo, choose a filter, and
+   click **Share photo**. It should upload and send you back to the feed.
+
+> **Keep the API Secret private** — treat it like a password. It is already in
+> `.gitignore`, so it won't be committed. Never paste it into chat, a public
+> repo, or a screenshot.
+>
+> **Common issues:**
+> - *"Image hosting isn't set up yet"* on the upload page → one of the three
+>   values is still blank, or you didn't restart the app after saving.
+> - *Upload fails* → re-check the **API Secret** (it's the easiest one to copy
+>   with a stray space or only half-revealed). Reveal it fully, copy again,
+>   paste, save, restart.
 
 ---
 
 ## `EMBEDDING_API_KEY` — embedding provider (needed at Task 8)
 
 The embedding API turns a post's caption and tags into the numbers that power
-the discovery "museum of your taste." The exact provider is chosen in Task 8;
-whichever it is, the setup is the same shape:
+the discovery "museum of your taste." We use **OpenAI's** embeddings API with
+the **`text-embedding-3-small`** model. It was chosen because it needs just
+**one** key (no project id, region, or extra setup to get wrong), it is cheap,
+and it is a standard, well-documented service.
 
-1. Create an account with the embedding provider (a sign-up link and the exact
-   provider will be confirmed in Task 8).
-2. Open the provider's **API keys** page.
-3. Click **Create new key** (or similar), give it a name like `veo`, and copy
-   the key it shows you — this is usually shown **only once**, so copy it now.
-4. Paste it into `.env.local` after `EMBEDDING_API_KEY=`.
-5. Save and restart the app.
+> **Good to know about cost.** This model is OpenAI's low-cost embedding tier —
+> a tiny fraction of a cent per post, and a demo's worth of posts costs
+> effectively nothing. New OpenAI accounts usually need a small prepaid credit
+> balance (often a $5 minimum) before the API will respond; there is no
+> subscription. **You do not have to add any money to keep building** — if this
+> key is blank or the service is down, the app still works and every post still
+> succeeds; discovery just falls back to simple tag matching until the key is
+> set (that is the fallback from Req 5.4).
 
-> If this key is missing or the service is down, the app still works: discovery
-> falls back to simple tag matching, so no action ever fails.
+### Step A — create an OpenAI account
+
+1. Go to <https://platform.openai.com> and click **Sign up** (or **Log in** if
+   you already have an account). Signing in with Google is the fastest path.
+2. Complete any email/phone verification it asks for.
+
+### Step B — (if needed) add a small credit balance
+
+New accounts often must add a little prepaid credit before the API will answer.
+You can skip this and come back later — the app runs fine without it.
+
+1. Open **Settings** → **Billing** (left menu), or go straight to
+   <https://platform.openai.com/settings/organization/billing/overview>.
+2. Click **Add payment details**, add a card, and add the minimum credit it
+   offers (often **$5**). Turning OFF auto-recharge keeps you from ever being
+   surprised by a charge.
+
+### Step C — create the API key
+
+1. Go to the **API keys** page: <https://platform.openai.com/api-keys>
+   (left menu → **API keys**).
+2. Click **+ Create new secret key**.
+3. Give it a name like `veo` and click **Create secret key**.
+4. OpenAI shows the key **once** — a long string starting with `sk-`. Click
+   **Copy** now; you will not be able to see it again. (If you lose it, just
+   delete that key and create a new one.)
+
+### Step D — paste it into `.env.local`
+
+1. Open `.env.local` in this folder.
+2. Paste the key after `EMBEDDING_API_KEY=`, with no quotes and no spaces:
+
+   ```
+   EMBEDDING_API_KEY=sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   ```
+
+3. **Save** the file and **restart** the app (`npm run dev`) so it reads the
+   new value.
+
+That's it. From now on, each new post's caption + tags are turned into a taste
+fingerprint automatically.
+
+### Optional — switching provider or model (advanced, skip this)
+
+You normally do not touch these. Two optional lines in `.env.local` let a more
+advanced user point at a different model or an OpenAI-compatible endpoint
+without changing any code:
+
+```
+# Optional. Defaults to OpenAI's text-embedding-3-small.
+EMBEDDING_MODEL=
+# Optional. Defaults to https://api.openai.com/v1/embeddings
+EMBEDDING_API_URL=
+```
+
+Leave both blank to use the sensible defaults.
+
+> **Keep the key private** — treat it like a password. `.env.local` is already
+> in `.gitignore`. Never paste it into chat, a public repo, or a screenshot.
+>
+> **If this key is missing or the service is down, the app still works:**
+> posting always succeeds and discovery falls back to simple tag matching, so
+> no action ever fails (Req 5.4).
