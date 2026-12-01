@@ -87,21 +87,21 @@ marked optional with `*`; core implementation sub-tasks are never optional.
     - Add a tag-only fallback when the embedding API is unavailable, so post creation still succeeds.
     - _Requirements: 5.1, 5.4_
 
-  - [-] 8.2 Maintain the per-user taste profile
+  - [x] 8.2 Maintain the per-user taste profile
     - Maintain a UserTaste row per user: running-average taste vector plus tag weights.
     - Update the taste vector and tag weights on like and on search, using only that user's interactions.
     - Fall back to tag-weight updates when the embedding API is unavailable.
     - _Requirements: 5.2, 5.3, 5.4_
 
-  - [~] 8.3 Write property test for taste from own interactions only
+  - [-] 8.3 Write property test for taste from own interactions only
     - **Property 2: Taste from own interactions only**
     - **Validates: Requirements 5.2**
 
-  - [~] 8.4 Write property test for learning within two interactions
+  - [-] 8.4 Write property test for learning within two interactions
     - **Property 3: Learns within two interactions**
     - **Validates: Requirements 5.3**
 
-  - [~] 8.5 Write property test for action resilience
+  - [-] 8.5 Write property test for action resilience
     - **Property 5: Action resilience**
     - **Validates: Requirements 5.4**
 
