@@ -10,7 +10,11 @@
     "db:migrate": "dotenv -e .env.local -- prisma migrate dev",
     "db:generate": "prisma generate",
     "db:studio": "dotenv -e .env.local -- prisma studio",
+    "db:seed": "dotenv -e .env.local -- prisma db seed",
     "postinstall": "prisma generate"
+  },
+  "prisma": {
+    "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",
@@ -27,6 +31,7 @@
     "@types/react-dom": "^19.0.2",
     "dotenv-cli": "^11.1.0",
     "prisma": "^6.1.0",
+    "tsx": "^4.23.15",
     "typescript": "^5.7.2"
   }
 }
