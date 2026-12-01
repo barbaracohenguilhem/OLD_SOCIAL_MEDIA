@@ -47,19 +47,60 @@ This one is not a secret. It just proves the app can read the env file.
 ## `DATABASE_URL` — Neon Postgres (needed at Task 2)
 
 Neon gives you a free hosted Postgres database — no install on your computer.
+This is where every user, post, like, comment and follow is stored.
+
+### Step A — create the database and copy the connection string
 
 1. Go to <https://neon.tech> and click **Sign up**. Sign in with Google or
-   GitHub (fastest).
-2. On first login it offers to **create a project**. Give it a name (e.g.
-   `veo`), leave the region at the default, and click **Create project**.
-3. After it creates, Neon shows a **Connection string** box. Make sure the
-   toggle shows a connection **with pooling** (the default) and that it begins
-   with `postgresql://`.
-4. Click the **copy** icon next to the connection string.
-5. Paste it into `.env.local` after `DATABASE_URL=`.
-6. Save and restart the app.
+   GitHub (fastest — no password to remember).
+2. On first login Neon offers to **create a project**. Give it a name (e.g.
+   `veo`), leave the **Postgres version** and **region** at their defaults,
+   and click **Create project**.
+3. When it finishes, Neon shows a **Connection string** panel (sometimes
+   labelled *Connect* or *Connection Details*). You will see a long line that
+   starts with `postgresql://` and ends with something like
+   `...neon.tech/neondb?sslmode=require`.
+   - Leave the **Pooled connection** toggle **on** (the default). This one
+     string works for both the app and for setting up the database.
+4. Click the **copy** icon (📋) to the right of the connection string.
+5. Open `.env.local` in this folder and paste it after `DATABASE_URL=`, with
+   no quotes and no spaces. It should look like:
 
-If you ever lose it: Neon dashboard → your project → **Connection Details**.
+   ```
+   DATABASE_URL=postgresql://USER:PASSWORD@HOST.neon.tech/neondb?sslmode=require
+   ```
+
+6. **Save** the file.
+
+If you ever lose the string: Neon dashboard → your project → **Connection
+Details** → copy it again.
+
+### Step B — create the tables (run the first migration)
+
+This reads the data model and builds the matching tables inside your new Neon
+database. You only do this once (and again later whenever the data model
+changes).
+
+1. Open a terminal **in this project folder**.
+2. Run exactly:
+
+   ```
+   npm run db:migrate -- --name init
+   ```
+
+   (This is a friendly wrapper around Prisma that automatically reads your
+   `.env.local`. The first time, Prisma may ask to install itself — type `y`.)
+3. When it finishes you should see **"Your database is now in sync with your
+   schema"** and a new `prisma/migrations/` folder appears. That means the
+   tables were created in Neon. 🎉
+
+If you see an error about `DATABASE_URL` being empty, the string from Step A was
+not pasted/saved — redo Step A and run the command again.
+
+> Note for the curious: the app code talks to the database through the
+> **Prisma Client**, which is generated automatically for you (it is rebuilt on
+> every `npm install` and every migration). If you ever need to rebuild it by
+> hand, run `npm run db:generate`.
 
 ---
 
