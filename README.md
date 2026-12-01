@@ -32,3 +32,10 @@ A single Next.js app (TypeScript, App Router).
 All secret keys live in one file, `.env.local`, and are never committed to git.
 **KEYS.md** explains each one. `.env.example` is a blank, shareable copy of the
 template.
+
+## Deploying it publicly
+
+When you're ready to put Veo on the internet, follow **DEPLOY.md** — a
+click-by-click guide to publishing on Vercel (free): push to GitHub, import into
+Vercel, paste your keys, add the live Google sign-in redirect, run the database
+migration, and verify the public site end-to-end.

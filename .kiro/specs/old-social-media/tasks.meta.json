@@ -3,6 +3,14 @@
     "4.2 Write property test for no partial posts": {
       "status": "passed",
       "lastRunTimestamp": 1796101424270
+    },
+    "8.5 Write property test for action resilience": {
+      "status": "passed",
+      "lastRunTimestamp": 1796103405976
+    },
+    "9.3 Write property test for no paid placement": {
+      "status": "passed",
+      "lastRunTimestamp": 1796104185861
     }
   },
   "executionHistory": {
@@ -325,6 +333,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479141
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796103489832
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796103877481
       }
     ],
     "9.2 Implement per-item explainability": [
@@ -337,6 +355,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479169
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796103880608
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104021354
       }
     ],
     "10. Profiles and the anti-ad story": [
@@ -349,6 +377,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479243
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104212051
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104483409
       }
     ],
     "11. Checkpoint - Ensure all tests pass": [
@@ -361,6 +399,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479267
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104486690
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104556615
       }
     ],
     "2.2 Add a seed script and verify persistence": [
@@ -424,6 +472,11 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796103131133
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796103433970
       }
     ],
     "8.4 Write property test for learning within two interactions": [
@@ -436,6 +489,11 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796103132581
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796103433078
       }
     ],
     "8.5 Write property test for action resilience": [
@@ -448,6 +506,11 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796103133259
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796103434988
       }
     ],
     "9.3 Write property test for no paid placement": [
@@ -455,6 +518,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479193
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104024683
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104208629
       }
     ],
     "9.4 Write property test for explainability": [
@@ -462,6 +535,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479217
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104025480
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104207823
       }
     ],
     "12.1 Add tag/caption search that feeds the taste profile": [
@@ -469,6 +552,16 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479291
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104560344
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104761470
       }
     ],
     "12.2 Deploy to Vercel and wire production keys": [
@@ -476,6 +569,37 @@
         "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
         "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
         "timestamp": 1796096479313
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104767710
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796105016399
+      }
+    ],
+    "8. Fingerprints and the taste profile": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796103435053
+      }
+    ],
+    "9. The Discovery \"museum\"": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796104208685
+      }
+    ],
+    "12. Stretch: live deployment and search": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796105016467
       }
     ]
   }

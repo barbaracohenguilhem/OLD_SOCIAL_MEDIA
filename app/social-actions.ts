@@ -45,7 +45,9 @@ import {
  * taste engine can read its own bookkeeping key out of `tagWeights`; `saveTaste`
  * upserts on the unique `userId`.
  */
-export function prismaTasteStore(): Pick<
+// NOTE: not exported. A "use server" module may only export async functions,
+// and this is a synchronous factory used only within this file.
+function prismaTasteStore(): Pick<
   RecordLikeDeps,
   "loadTaste" | "saveTaste"
 > {

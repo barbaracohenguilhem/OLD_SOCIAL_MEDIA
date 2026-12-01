@@ -14,6 +14,8 @@
 // state survives page refreshes (Req 1.2) — the session lives in the DB + cookie,
 // not in client memory.
 
+import Link from "next/link";
+
 import { getCurrentUser } from "@/lib/session";
 import { isDevLoginEnabled } from "@/lib/dev-auth";
 import {
@@ -54,21 +56,44 @@ export default async function AuthButtons() {
   const devLogin = isDevLoginEnabled();
 
   if (user) {
+    // The avatar + name link to the signed-in user's own profile (Req 7.1), so
+    // their profile is reachable from the header on every page.
+    const label = user.name ?? user.email ?? "Signed in";
+    const identity = (
+      <>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={user.image ?? defaultAvatar(user.name ?? user.email ?? "?")}
+          alt=""
+          width={32}
+          height={32}
+          style={{ borderRadius: "50%", display: "block" }}
+        />
+        <span style={{ fontWeight: 600 }}>{label}</span>
+      </>
+    );
+
     return (
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={user.image ?? defaultAvatar(user.name ?? user.email ?? "?")}
-            alt=""
-            width={32}
-            height={32}
-            style={{ borderRadius: "50%", display: "block" }}
-          />
-          <span style={{ fontWeight: 600 }}>
-            {user.name ?? user.email ?? "Signed in"}
-          </span>
-        </div>
+        {user.id ? (
+          <Link
+            href={`/u/${user.id}`}
+            title="View your profile"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              color: "#2b2440",
+              textDecoration: "none",
+            }}
+          >
+            {identity}
+          </Link>
+        ) : (
+          <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
+            {identity}
+          </div>
+        )}
         <form action={signOutEverywhere}>
           <button type="submit" style={buttonStyle}>
             Sign out

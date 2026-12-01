@@ -32,18 +32,44 @@ export default function RootLayout({
             fontFamily: "system-ui, sans-serif",
           }}
         >
-          <a
-            href="/"
-            style={{
-              fontWeight: 800,
-              fontSize: "1.25rem",
-              color: "#2b2440",
-              textDecoration: "none",
-              letterSpacing: "-0.01em",
-            }}
-          >
-            Veo
-          </a>
+          <div style={{ display: "flex", alignItems: "baseline", gap: "1.25rem" }}>
+            <a
+              href="/"
+              style={{
+                fontWeight: 800,
+                fontSize: "1.25rem",
+                color: "#2b2440",
+                textDecoration: "none",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              Veo
+            </a>
+            {/* Discovery is reachable from every page via the header (Task 9.1). */}
+            <a
+              href="/discover"
+              style={{
+                fontWeight: 600,
+                fontSize: "0.95rem",
+                color: "#8a5a2b",
+                textDecoration: "none",
+              }}
+            >
+              Discover
+            </a>
+            {/* Search is reachable from every page via the header (Task 12.1). */}
+            <a
+              href="/search"
+              style={{
+                fontWeight: 600,
+                fontSize: "0.95rem",
+                color: "#8a5a2b",
+                textDecoration: "none",
+              }}
+            >
+              Search
+            </a>
+          </div>
           <AuthButtons />
         </header>
         {children}

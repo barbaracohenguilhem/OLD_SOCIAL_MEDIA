@@ -17,6 +17,8 @@
 // placement anywhere (Req 3.2 / Property 1); a post is just a post. The social
 // actions change counts, never ordering.
 
+import Link from "next/link";
+
 import { timeAgo, fullTimestamp } from "@/lib/format-time";
 import {
   addCommentAction,
@@ -66,17 +68,19 @@ export default function FeedPost({
 
   return (
     <article style={styles.card}>
-      {/* Author row */}
+      {/* Author row — avatar + name link to the author's profile (Req 7.1). */}
       <header style={styles.header}>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={post.author.image ?? defaultAvatar(authorName)}
-          alt=""
-          width={36}
-          height={36}
-          style={styles.avatar}
-        />
-        <span style={styles.authorName}>{authorName}</span>
+        <Link href={`/u/${post.author.id}`} style={styles.authorLink}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.author.image ?? defaultAvatar(authorName)}
+            alt=""
+            width={36}
+            height={36}
+            style={styles.avatar}
+          />
+          <span style={styles.authorName}>{authorName}</span>
+        </Link>
 
         {/* Follow / unfollow — not shown on your own posts. Requires sign-in. */}
         {signedIn && !isOwnPost && (
@@ -230,6 +234,12 @@ const styles: Record<string, React.CSSProperties> = {
     alignItems: "center",
     gap: "0.6rem",
     padding: "0.75rem 1rem",
+  },
+  authorLink: {
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "0.6rem",
+    textDecoration: "none",
   },
   avatar: {
     borderRadius: "50%",

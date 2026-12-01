@@ -126,7 +126,11 @@ function readRawTagWeights(raw: unknown): {
   tagWeights: TagWeights;
   vectorSampleCount: number;
 } {
-  const tagWeights: TagWeights = {};
+  // Null-prototype accumulator: a stored tag named "__proto__" (a legal own key
+  // in the persisted JSON) must round-trip back as a plain data key, not mutate
+  // the accumulator's prototype. Likewise "constructor"/"toString"/etc. are
+  // just ordinary keys here.
+  const tagWeights: TagWeights = Object.create(null);
   let vectorSampleCount = 0;
 
   if (raw && typeof raw === "object" && !Array.isArray(raw)) {
@@ -154,7 +158,13 @@ function writeRawTagWeights(
   tagWeights: TagWeights,
   vectorSampleCount: number,
 ): TagWeights {
-  return { ...tagWeights, [VECTOR_SAMPLE_COUNT_KEY]: vectorSampleCount };
+  // Build on a null-prototype object so a tag named "__proto__" becomes a real
+  // own key (not a prototype mutation) before JSON persistence. JSON.stringify
+  // treats a null-prototype object exactly like a plain one, so the Prisma
+  // `Json` column still stores an ordinary object.
+  const out: TagWeights = Object.assign(Object.create(null), tagWeights);
+  out[VECTOR_SAMPLE_COUNT_KEY] = vectorSampleCount;
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -170,13 +180,27 @@ export interface InternalTasteState extends TasteState {
   vectorSampleCount: number;
 }
 
-/** Bump every tag in `tags` by +1 in a COPY of `weights`. Blank tags ignored. */
+/**
+ * Bump every tag in `tags` by +1 in a COPY of `weights`. Blank tags ignored.
+ *
+ * The copy is a NULL-PROTOTYPE object (`Object.create(null)`), so reading
+ * `next[clean]` can never surface an inherited `Object.prototype` member. A tag
+ * literally named "constructor", "toString", "hasOwnProperty", "valueOf", or
+ * "__proto__" would otherwise read a function (or the prototype) through the
+ * `??` and yield `NaN` — or, for "__proto__", silently fail to store a plain
+ * key — corrupting the weight and risking prototype pollution. With a null
+ * prototype every key behaves like a plain data entry, so these names count
+ * correctly and identically to any other tag. The result still JSON-serializes
+ * to an ordinary object for the Prisma `Json` column (a null prototype does not
+ * change `JSON.stringify` output).
+ */
 function bumpTagWeights(weights: TagWeights, tags: string[]): TagWeights {
-  const next: TagWeights = { ...weights };
+  const next: TagWeights = Object.assign(Object.create(null), weights);
   for (const tag of tags) {
     const clean = tag.trim();
     if (!clean) continue;
-    next[clean] = (next[clean] ?? 0) + 1;
+    const current = Object.hasOwn(next, clean) ? next[clean] : 0;
+    next[clean] = current + 1;
   }
   return next;
 }
@@ -297,6 +321,23 @@ export type GenerateEmbedding = (
   caption: string | null,
   tags: string[],
 ) => Promise<number[] | null>;
+
+/**
+ * Decode a stored `UserTaste` row (or its absence) into the PUBLIC taste state
+ * — the vector plus the public tag weights, with the reserved bookkeeping key
+ * stripped out. This is what Discovery (Task 9) reads to rank: it never needs
+ * the internal `vectorSampleCount`. A missing row is cold start (empty taste).
+ */
+export function publicTasteFromStored(stored: StoredTaste | null): TasteState {
+  if (!stored) return emptyTaste();
+  const { tagWeights } = readRawTagWeights(stored.tagWeights);
+  return {
+    vector: Array.isArray(stored.vector) ? stored.vector : [],
+    tagWeights,
+    interactionCount:
+      typeof stored.interactionCount === "number" ? stored.interactionCount : 0,
+  };
+}
 
 /** Decompose a stored row (or absence) into the internal working state. */
 function toInternalState(stored: StoredTaste | null): InternalTasteState {

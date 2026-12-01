@@ -22,6 +22,7 @@ import Link from "next/link";
 
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/session";
+import { orderPostsForFeed } from "@/lib/feedOrder";
 import FeedPost, { type FeedPost as FeedPostData } from "./feed-post";
 
 // Always render fresh: a newly shared photo (or like/comment/follow) should
@@ -114,7 +115,13 @@ async function loadFeed(
       }
     }
 
-    const posts: FeedPostData[] = rows.map((r) => ({
+    // Recency is the ONLY ordering. The query already sorts newest-first; we
+    // route the result through the pure `orderPostsForFeed` so the sort rule
+    // lives in one tested place (Req 3.2 / Property 1) — no field other than
+    // `createdAt` can influence the order.
+    const orderedRows = orderPostsForFeed(rows);
+
+    const posts: FeedPostData[] = orderedRows.map((r) => ({
       id: r.id,
       imageUrl: r.imageUrl,
       caption: r.caption,

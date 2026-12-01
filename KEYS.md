@@ -4,6 +4,11 @@ This app keeps **all** its secret keys in one file: `.env.local` (in this same
 folder). Nothing else needs editing. This guide tells you, click by click,
 where each key comes from and exactly where to paste it.
 
+> **Going live?** Once the app runs locally, see **[DEPLOY.md](./DEPLOY.md)**
+> for a click-by-click guide to publishing it on the internet with Vercel
+> (pushing to GitHub, pasting these same keys into Vercel, adding the live
+> Google redirect URL, and verifying the public site).
+
 A few rules that save pain:
 
 - Paste each value to the **right of the `=`** in `.env.local`. No quotes, no
@@ -210,7 +215,8 @@ same thing).
 >
 > When the app is deployed later (Task 12), come back to the same **Clients →
 > Veo Web** screen and add a second redirect URI for the live site, e.g.
-> `https://YOUR-APP.vercel.app/api/auth/callback/google`.
+> `https://YOUR-APP.vercel.app/api/auth/callback/google`. The full click-by-click
+> deployment guide is in **[DEPLOY.md](./DEPLOY.md)**.
 
 ---
 
