@@ -21,6 +21,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094986002
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478728
       }
     ],
     "2. Database and core data model": [
@@ -54,6 +59,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979886
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478916
       }
     ],
     "6. Light social: likes, comments, follows": [
@@ -89,6 +99,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979771
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478761
       }
     ],
     "3.1 Configure Auth.js with Google and the Prisma adapter": [
@@ -96,6 +111,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979795
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478811
       }
     ],
     "3.2 Wire sign-in/sign-out UI and a dev-only fallback": [
@@ -103,6 +123,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979837
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478838
       }
     ],
     "4.1 Build the upload form and Cloudinary server route": [
@@ -110,6 +135,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979862
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478868
       }
     ],
     "6.1 Implement likes, comments, and follows": [
@@ -117,6 +147,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979907
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478942
       }
     ],
     "7. Checkpoint - Ensure all tests pass": [
@@ -124,6 +159,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979928
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478994
       }
     ],
     "8.1 Generate post embeddings on creation": [
@@ -131,6 +171,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979953
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479017
       }
     ],
     "8.2 Maintain the per-user taste profile": [
@@ -138,6 +183,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094979980
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479038
       }
     ],
     "9.1 Rank and render the Discovery grid": [
@@ -145,6 +195,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094980004
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479141
       }
     ],
     "9.2 Implement per-item explainability": [
@@ -152,6 +207,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094980028
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479169
       }
     ],
     "10. Profiles and the anti-ad story": [
@@ -159,6 +219,11 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094980050
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479243
       }
     ],
     "11. Checkpoint - Ensure all tests pass": [
@@ -166,6 +231,81 @@
         "executionId": "49ee079d-8e0d-42ba-a71f-44d9b4c3d6e6",
         "chatSessionId": "sess_9ebf7f5f-3b1a-4992-8b3f-47b0f3f220b6",
         "timestamp": 1796094980071
+      },
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479267
+      }
+    ],
+    "2.2 Add a seed script and verify persistence": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478786
+      }
+    ],
+    "4.2 Write property test for no partial posts": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478891
+      }
+    ],
+    "6.2 Write unit tests for social actions": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096478966
+      }
+    ],
+    "8.3 Write property test for taste from own interactions only": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479061
+      }
+    ],
+    "8.4 Write property test for learning within two interactions": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479088
+      }
+    ],
+    "8.5 Write property test for action resilience": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479113
+      }
+    ],
+    "9.3 Write property test for no paid placement": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479193
+      }
+    ],
+    "9.4 Write property test for explainability": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479217
+      }
+    ],
+    "12.1 Add tag/caption search that feeds the taste profile": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479291
+      }
+    ],
+    "12.2 Deploy to Vercel and wire production keys": [
+      {
+        "executionId": "7dc24320-c4cd-4fe0-9394-26a2302f4765",
+        "chatSessionId": "sess_504bc5a7-5ede-4f08-8c4e-85c53ee652bb",
+        "timestamp": 1796096479313
       }
     ]
   }
